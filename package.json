@@ -1,0 +1,15 @@
+{
+  "name": "fcpxml-premiere-xml",
+  "version": "1.0.0",
+  "description": "Convert Final Cut Pro .fcpxml timelines to Premiere Pro XML (FCP7 xmeml) and back. Pure JavaScript, no dependencies, runs in the browser, Web Workers and Node.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src", "LICENSE", "README.md"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["fcpxml", "final cut pro", "premiere pro", "xmeml", "fcp7 xml", "timeline", "edl", "video editing", "converter"],
+  "homepage": "https://openolder.com/fcpxml-to-xml/",
+  "repository": { "type": "git", "url": "https://github.com/shenjiayi692-maker/fcpxml-premiere-xml.git" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
