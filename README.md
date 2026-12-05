@@ -6,8 +6,8 @@ Pure JavaScript, one file, no dependencies, no DOM: it runs in the browser, in a
 
 **Don't want to write code?** Use the free web version, which runs this library in your browser (files are never uploaded):
 
-- [FCPXML to Premiere XML](https://openolder.com/fcpxml-to-xml/)
-- [Premiere XML to FCPXML](https://openolder.com/xml-to-fcpxml/)
+- [FCPXML to Premiere XML](https://openolder.com/fcpxml-to-xml/?utm_source=github)
+- [Premiere XML to FCPXML](https://openolder.com/xml-to-fcpxml/?utm_source=github)
 
 ## Why
 
@@ -50,4 +50,4 @@ Time placement follows Apple's FCPXML DTD: offsets of the primary storyline star
 
 ## Licence
 
-MIT. Made for [OpenOlder](https://openolder.com), free browser tools for video project files.
+MIT. Made for [OpenOlder](https://openolder.com/?utm_source=github), free browser tools for video project files.
