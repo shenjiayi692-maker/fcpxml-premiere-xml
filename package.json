@@ -1,6 +1,6 @@
 {
   "name": "fcpxml-premiere-xml",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert Final Cut Pro .fcpxml timelines to Premiere Pro XML (FCP7 xmeml) and back. Pure JavaScript, no dependencies, runs in the browser, Web Workers and Node.",
   "type": "module",
   "main": "src/index.js",

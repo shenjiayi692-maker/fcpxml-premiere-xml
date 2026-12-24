@@ -154,3 +154,11 @@ test('clear errors for files that are not timelines', () => {
   assert.throws(() => convert('<fcpxml version="1.10"><resources/><event name="x"><asset-clip ref="r1"/></event></fcpxml>'), (e) => e.code === 'no-project');
   assert.throws(() => convert('<fcpxml version="1.10"><resources>'), (e) => e.code === 'xml');
 });
+
+test('an XML with only nested sequences or titles says so', () => {
+  const seq = (inner) => `<?xml version="1.0"?><!DOCTYPE xmeml><xmeml version="4"><sequence><name>Main</name><rate><timebase>25</timebase><ntsc>FALSE</ntsc></rate><media><video><format><samplecharacteristics><width>1920</width><height>1080</height></samplecharacteristics></format><track>${inner}</track></video></media></sequence></xmeml>`;
+  const nest = '<clipitem id="n1"><name>Nest</name><start>0</start><end>50</end><in>0</in><out>50</out><sequence id="s2"><name>Inner</name></sequence></clipitem>';
+  assert.throws(() => convert(seq(nest + nest)), (e) => e instanceof TimelineError && e.code === 'empty:nested' && /2 nested sequences/.test(e.message) && /export that sequence/.test(e.message));
+  assert.throws(() => convert(seq('<generatoritem id="g1"><name>Title</name><start>0</start><end>50</end></generatoritem>')), (e) => e.code === 'empty:titles' && /1 title, graphic or clip without a media file/.test(e.message) && !/nested/.test(e.message));
+  assert.throws(() => convert(seq('')), (e) => e.code === 'empty' && /nothing to convert\.$/.test(e.message));
+});

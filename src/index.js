@@ -538,6 +538,18 @@ function summary(model) {
   };
 }
 
+// Nothing to convert: say what the file holds instead, and what to do about it.
+// The code stays 'empty' plus the main cause, so the counter shows why people get stuck.
+function emptyError(kind, skipped) {
+  const n = (k, one, many) => (skipped[k] ? `${skipped[k]} ${skipped[k] === 1 ? one : many}` : '');
+  const found = [n('nested', 'nested sequence', 'nested sequences'), n('multicam', 'multicam clip', 'multicam clips'), n('titles', 'title, graphic or clip without a media file', 'titles, graphics or clips without a media file')].filter(Boolean);
+  let msg = (kind === 'fcpxml' ? 'The timeline in this file' : 'The sequence in this file') + ' has no clips that link to media files, so there is nothing to convert.';
+  if (found.length) msg += ` It contains ${found.join(', ')}, which this tool does not convert.`;
+  if (skipped.nested && kind === 'xmeml') msg += ' To convert a nested sequence, open it in Premiere Pro, export that sequence as Final Cut Pro XML, and drop that file here.';
+  const cause = skipped.nested ? 'nested' : skipped.multicam ? 'multicam' : skipped.titles ? 'titles' : '';
+  return new TimelineError(cause ? `empty:${cause}` : 'empty', msg);
+}
+
 export function convert(text) {
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   const kind = detect(text);
@@ -545,10 +557,10 @@ export function convert(text) {
   const doc = parseXml(text);
   if (kind === 'fcpxml') {
     const model = readFcpxml(doc);
-    if (!model.sequences.some((s) => s.clips.length)) throw new TimelineError('empty', 'The timeline in this file has no clips that link to media files.');
+    if (!model.sequences.some((s) => s.clips.length)) throw emptyError('fcpxml', model.skipped);
     return { from: 'fcpxml', to: 'xmeml', xml: writeXmeml(model), ...summary(model) };
   }
   const model = readXmeml(doc);
-  if (!model.sequences.some((s) => s.clips.length)) throw new TimelineError('empty', 'The sequence in this file has no clips that link to media files.');
+  if (!model.sequences.some((s) => s.clips.length)) throw emptyError('xmeml', model.skipped);
   return { from: 'xmeml', to: 'fcpxml', xml: writeFcpxml(model), ...summary(model) };
 }
